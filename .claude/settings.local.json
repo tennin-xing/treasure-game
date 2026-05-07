@@ -1,0 +1,18 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(lsof -ti:3000)",
+      "Bash(kill 53562 53578)",
+      "Bash(npm run *)",
+      "Bash(lsof -nP -iTCP:3000 -iTCP:3001 -sTCP:LISTEN)",
+      "Bash(command -v jq)",
+      "Bash(curl -s -o /dev/null -w \"%{http_code}\" http://localhost:3001/api/scores/me)",
+      "Bash(sqlite3 server/data.db 'SELECT u.id, u.username, COUNT\\(s.id\\) AS games, MAX\\(s.score\\) AS best FROM users u LEFT JOIN scores s ON s.user_id=u.id GROUP BY u.id;')",
+      "Bash(npm i *)",
+      "Bash(vercel whoami *)",
+      "Bash(echo \"---EXIT:$?---\")",
+      "Bash(vercel deploy *)",
+      "Bash(vercel *)"
+    ]
+  }
+}
